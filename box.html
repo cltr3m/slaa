@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixa Misteriosa Neon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-purple: #bc13fe;
+            --dark-bg: #0a001a;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .title-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px var(--neon-purple),
+                         0 0 82px var(--neon-purple), 0 0 92px var(--neon-purple), 0 0 102px var(--neon-purple), 0 0 151px var(--neon-purple);
+        }
+        
+        .neon-border {
+            border: 2px solid var(--neon-purple);
+            box-shadow: 0 0 10px var(--neon-purple), inset 0 0 10px var(--neon-purple);
+        }
+        
+        .neon-box {
+            box-shadow: 0 0 15px var(--neon-purple), 0 0 30px rgba(188, 19, 254, 0.5);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(188, 19, 254, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(188, 19, 254, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(188, 19, 254, 0); }
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .bg-grid {
+            background-image: 
+                linear-gradient(rgba(188, 19, 254, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(188, 19, 254, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .box-opening {
+            animation: openBox 2.5s forwards;
+        }
+        
+        @keyframes openBox {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            20% { transform: scale(1.2) rotate(-10deg); }
+            40% { transform: scale(0.9) rotate(10deg); }
+            60% { transform: scale(1.1) rotate(-5deg); opacity: 1; }
+            80% { transform: scale(0.8) rotate(5deg); opacity: 0.5; }
+            100% { transform: scale(1.5) rotate(0deg); opacity: 0; display: none; }
+        }
+        
+        .neon-btn {
+            background: linear-gradient(45deg, #8a2be2, #bc13fe);
+            transition: all 0.3s ease;
+        }
+        
+        .neon-btn:hover {
+            box-shadow: 0 0 15px var(--neon-purple), 0 0 30px rgba(188, 19, 254, 0.8);
+            transform: translateY(-3px);
+        }
+        
+        .reveal-item {
+            animation: reveal 1.5s forwards;
+        }
+        
+        @keyframes reveal {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            70% { transform: scale(1.2) rotate(360deg); }
+            100% { transform: scale(1) rotate(360deg); opacity: 1; }
+        }
+        
+        .balance-glow {
+            text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--neon-purple);
+        }
+        
+        .jackpot-text {
+            animation: jackpot 3s ease-in-out;
+            color: gold;
+            text-shadow: 0 0 10px #fff, 0 0 20px gold, 0 0 30px gold, 0 0 40px gold;
+        }
+        
+        @keyframes jackpot {
+            0% { transform: scale(0.1) rotate(0deg); opacity: 0; }
+            30% { transform: scale(1.5) rotate(5deg); opacity: 1; }
+            40% { transform: scale(1.3) rotate(-5deg); }
+            50% { transform: scale(1.5) rotate(5deg); }
+            60% { transform: scale(1.3) rotate(-5deg); }
+            70% { transform: scale(1.5) rotate(5deg); }
+            80% { transform: scale(1.3) rotate(-5deg); }
+            90% { transform: scale(1.5) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        .count-up {
+            animation: countUp 2s ease-out;
+        }
+        
+        @keyframes countUp {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0;
+        }
+        
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--neon-purple), 0 0 40px var(--neon-purple); }
+            to { box-shadow: 0 0 20px #fff, 0 0 30px #fff, 0 0 40px var(--neon-purple), 0 0 50px var(--neon-purple), 0 0 60px var(--neon-purple); }
+        }
+        
+        .chance-text {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chance-text::after {
+            content: "CHANCE DE GANHAR MAIS DE MIL REAIS!";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</head>
+<body class="bg-grid min-h-screen">
+    <!-- Efeitos de partículas -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-10 left-10 w-2 h-2 bg-purple-400 rounded-full animate-pulse"></div>
+        <div class="absolute top-1/4 right-1/4 w-3 h-3 bg-pink-500 rounded-full animate-pulse" style="animation-delay: 0.5s"></div>
+        <div class="absolute bottom-1/3 left-1/3 w-1 h-1 bg-blue-400 rounded-full animate-pulse" style="animation-delay: 1s"></div>
+        <div class="absolute top-3/4 right-10 w-2 h-2 bg-purple-300 rounded-full animate-pulse" style="animation-delay: 1.5s"></div>
+        <div class="absolute bottom-10 left-1/4 w-3 h-3 bg-pink-400 rounded-full animate-pulse" style="animation-delay: 2s"></div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 relative z-10">
+        <!-- Cabeçalho -->
+        <header class="text-center mb-12 fade-in">
+            <h1 class="title-font text-5xl md:text-7xl font-bold neon-text mb-4">
+                CAIXA MISTERIOSA
+            </h1>
+            <p class="text-xl text-purple-200 max-w-3xl mx-auto">
+                Descubra itens incríveis dentro de nossas caixas misteriosas. Cada caixa contém uma surpresa única!
+            </p>
+            <div class="mt-6">
+                <div class="inline-block px-6 py-3 rounded-full bg-gradient-to-r from-purple-900 to-pink-900">
+                    <p class="text-lg font-bold text-yellow-300 chance-text">
+                        CHANCE DE GANHAR MAIS DE MIL REAIS!
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Painel Esquerdo - Informações do Usuário -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Saldo do Usuário -->
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 neon-border">
+                    <h2 class="title-font text-2xl font-bold text-purple-300 mb-4">
+                        <i class="fas fa-wallet mr-2"></i>SEU SALDO
+                    </h2>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-300">Saldo disponível</p>
+                            <p class="text-4xl font-bold balance-glow">R$ <span id="balance">150,00</span></p>
+                        </div>
+                        <div class="text-4xl text-purple-400">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 neon-border">
+                    <h2 class="title-font text-2xl font-bold text-purple-300 mb-4">
+                        <i class="fas fa-cogs mr-2"></i>AÇÕES
+                    </h2>
+                    <div class="space-y-4">
+                        <button id="rechargeBtn" class="w-full py-4 rounded-xl neon-btn text-white font-bold text-lg flex items-center justify-center">
+                            <i class="fas fa-coins mr-3"></i> RECARREGAR SALDO
+                        </button>
+                        
+                        <button id="withdrawBtn" class="w-full py-4 rounded-xl bg-gray-800 border border-purple-700 text-white font-bold text-lg flex items-center justify-center hover:bg-gray-700 transition duration-300">
+                            <i class="fas fa-hand-holding-usd mr-3"></i> SACAR DINHEIRO
+                        </button>
+                        
+                        <button id="historyBtn" class="w-full py-4 rounded-xl bg-gray-800 border border-purple-700 text-white font-bold text-lg flex items-center justify-center hover:bg-gray-700 transition duration-300">
+                            <i class="fas fa-history mr-3"></i> HISTÓRICO
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Métodos de Pagamento -->
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 neon-border">
+                    <h2 class="title-font text-2xl font-bold text-purple-300 mb-4">
+                        <i class="fas fa-qrcode mr-2"></i>PAGAMENTO VIA PIX
+                    </h2>
+                    <p class="text-gray-300 mb-4">Recarregue instantaneamente usando PIX!</p>
+                    <div class="bg-gray-800 p-4 rounded-xl text-center">
+                        <div class="w-32 h-32 bg-white rounded-lg mx-auto mb-4 flex items-center justify-center">
+                            <!-- QR Code Placeholder -->
+                            <div class="grid grid-cols-3 gap-1">
+                                <div class="w-6 h-6 bg-black"></div>
+                                <div class="w-6 h-6 bg-black"></div>
+                                <div class="w-6 h-6 bg-black"></div>
+                                <div class="w-6 h-6 bg-black"></div>
+                                <div class="w-6 h-6 bg-white"></div>
+                                <div class="w-6 h-6 bg-black"></div>
+                                <div class="w-6 h-6 bg-black"></div>
+                                <div class="w-6 h-6 bg-white"></div>
+                                <div class="w-6 h-6 bg-black"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-400">Escaneie o QR code para pagar</p>
+                        <p class="font-bold text-green-400 mt-2">Pagamento instantâneo</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Painel Central - Caixa Misteriosa -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Caixa Misteriosa -->
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl p-8 neon-border text-center">
+                    <h2 class="title-font text-3xl font-bold text-purple-300 mb-6">
+                        <i class="fas fa-box-open mr-2"></i>CAIXA MISTERIOSA
+                    </h2>
+                    
+                    <div class="relative flex flex-col items-center justify-center min-h-[500px]">
+                        <!-- Imagem da caixa -->
+                        <div id="mysteryBox" class="w-64 h-64 md:w-80 md:h-80 float-animation cursor-pointer transition-all duration-300">
+                            <img src="https://img.freepik.com/vetores-gratis/ilustracao-de-caixa-misteriosa-gradiente_23-2149532738.jpg" 
+                                 alt="Caixa Misteriosa" 
+                                 class="w-full h-full object-contain rounded-2xl neon-box">
+                        </div>
+                        
+                        <!-- Animação de abertura (inicialmente oculta) -->
+                        <div id="openingAnimation" class="absolute inset-0 flex items-center justify-center hidden z-20">
+                            <div class="relative w-full h-full flex items-center justify-center">
+                                <img src="https://cdn.streamelements.com/uploads/34a89b29-0c43-417c-87f9-0d98dfb1e602.gif" 
+                                     alt="Abrindo caixa" 
+                                     class="w-80 h-80 object-contain rounded-2xl">
+                            </div>
+                        </div>
+                        
+                        <!-- Item revelado (inicialmente oculto) -->
+                        <div id="revealedItem" class="absolute inset-0 flex flex-col items-center justify-center hidden z-30">
+                            <div class="bg-gradient-to-r from-purple-900 to-pink-900 rounded-2xl p-6 max-w-md neon-box glow-effect">
+                                <h3 class="title-font text-2xl font-bold text-yellow-300 mb-4">
+                                    <i class="fas fa-gem mr-2"></i>ITEM REVELADO!
+                                </h3>
+                                <div class="flex items-center justify-center mb-4">
+                                    <div id="itemIconContainer" class="w-24 h-24 bg-gradient-to-br from-yellow-400 to-red-500 rounded-2xl flex items-center justify-center reveal-item">
+                                        <i class="fas fa-crown text-4xl text-white"></i>
+                                    </div>
+                                </div>
+                                <p class="text-xl font-bold text-white mb-2" id="itemName">Carregando...</p>
+                                <p class="text-gray-300 mb-2" id="itemDescription">Abrindo sua caixa misteriosa...</p>
+                                <div class="mt-4 text-yellow-300 text-lg">
+                                    <i class="fas fa-coins mr-2"></i> Valor: <span id="itemValue">R$ 0,00</span>
+                                </div>
+                                
+                                <!-- Mensagem de chance de ganhar mais de mil reais -->
+                                <div id="jackpotMessage" class="mt-6 hidden">
+                                    <div class="bg-gradient-to-r from-yellow-600 to-red-600 rounded-xl p-4">
+                                        <p class="text-lg font-bold jackpot-text">
+                                            <i class="fas fa-trophy mr-2"></i> CHANCE DE GANHAR MAIS DE MIL REAIS!
+                                        </p>
+                                        <p class="text-sm text-yellow-200 mt-2">Continue abrindo caixas para aumentar suas chances!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 absolute bottom-0 left-0 right-0">
+                            <p class="text-xl text-purple-200 mb-2">Clique no botão para comprar e abrir</p>
+                            <p class="text-2xl font-bold text-white mb-6">Preço: <span class="text-green-400">R$ 20,00</span> por caixa</p>
+                            
+                            <button id="buyBoxBtn" class="px-10 py-4 rounded-xl neon-btn text-white font-bold text-2xl pulse">
+                                <i class="fas fa-shopping-cart mr-3"></i> COMPRAR CAIXA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Itens possíveis -->
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 neon-border">
+                    <h2 class="title-font text-2xl font-bold text-purple-300 mb-6">
+                        <i class="fas fa-gift mr-2"></i>PRÊMIOS POSSÍVEIS
+                    </h2>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-gray-800 p-4 rounded-xl text-center hover:bg-gray-700 transition duration-300">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-gem text-2xl text-white"></i>
+                            </div>
+                            <p class="font-bold text-white">Gema Azul</p>
+                            <p class="text-sm text-green-400">Até R$ 100,00</p>
+                        </div>
+                        
+                        <div class="bg-gray-800 p-4 rounded-xl text-center hover:bg-gray-700 transition duration-300">
+                            <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-600 rounded-xl flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-crown text-2xl text-white"></i>
+                            </div>
+                            <p class="font-bold text-white">Coroa Dourada</p>
+                            <p class="text-sm text-green-400">Até R$ 500,00</p>
+                        </div>
+                        
+                        <div class="bg-gray-800 p-4 rounded-xl text-center hover:bg-gray-700 transition duration-300">
+                            <div class="w-16 h-16 bg-gradient-to-br from-red-400 to-pink-600 rounded-xl flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-ring text-2xl text-white"></i>
+                            </div>
+                            <p class="font-bold text-white">Anel Rubi</p>
+                            <p class="text-sm text-green-400">Até R$ 300,00</p>
+                        </div>
+                        
+                        <div class="bg-gray-800 p-4 rounded-xl text-center hover:bg-gray-700 transition duration-300">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-teal-600 rounded-xl flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-money-bill text-2xl text-white"></i>
+                            </div>
+                            <p class="font-bold text-white">Prêmio em Dinheiro</p>
+                            <p class="text-sm text-green-400">ATÉ R$ 1.500,00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 text-center">
+                        <p class="text-lg text-yellow-300 font-bold">
+                            <i class="fas fa-star mr-2"></i> Grande Prêmio Especial: <span class="text-green-400">R$ 1.500,00</span>
+                        </p>
+                        <p class="text-sm text-purple-300">A cada 50 caixas, chances aumentam em 50%!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Recarga -->
+        <div id="rechargeModal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+            <div class="bg-gray-900 rounded-2xl p-8 max-w-md w-full mx-4 neon-border">
+                <h3 class="title-font text-2xl font-bold text-purple-300 mb-6">
+                    <i class="fas fa-coins mr-2"></i>RECARREGAR SALDO VIA PIX
+                </h3>
+                
+                <div class="space-y-4 mb-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="recharge-option bg-gray-800 p-4 rounded-xl text-center hover:bg-purple-900 transition duration-300" data-value="20">
+                            <p class="text-xl font-bold text-white">R$ 20,00</p>
+                            <p class="text-sm text-gray-300">+1 caixa</p>
+                        </button>
+                        <button class="recharge-option bg-gray-800 p-4 rounded-xl text-center hover:bg-purple-900 transition duration-300" data-value="50">
+                            <p class="text-xl font-bold text-white">R$ 50,00</p>
+                            <p class="text-sm text-gray-300">+2 caixas + bônus</p>
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="recharge-option bg-gray-800 p-4 rounded-xl text-center hover:bg-purple-900 transition duration-300" data-value="100">
+                            <p class="text-xl font-bold text-white">R$ 100,00</p>
+                            <p class="text-sm text-gray-300">+5 caixas + bônus</p>
+                        </button>
+                        <button class="recharge-option bg-gray-800 p-4 rounded-xl text-center hover:bg-purple-900 transition duration-300" data-value="200">
+                            <p class="text-xl font-bold text-white">R$ 200,00</p>
+                            <p class="text-sm text-gray-300">+10 caixas + bônus</p>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mb-6 p-4 bg-gray-800 rounded-xl">
+                    <p class="text-purple-300 font-bold mb-2"><i class="fas fa-qrcode mr-2"></i> Pagamento via PIX</p>
+                    <p class="text-sm text-gray-300">Após confirmar, será gerado um QR Code para pagamento instantâneo.</p>
+                </div>
+                
+                <div class="flex justify-between">
+                    <button id="closeRechargeBtn" class="px-6 py-3 rounded-xl bg-gray-800 text-white font-bold hover:bg-gray-700 transition duration-300">
+                        Cancelar
+                    </button>
+                    <button id="confirmRechargeBtn" class="px-6 py-3 rounded-xl neon-btn text-white font-bold">
+                        Gerar PIX
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rodapé -->
+        <footer class="mt-12 pt-8 border-t border-purple-800 text-center text-gray-400">
+            <p class="mb-2">© 2023 Caixa Misteriosa Neon - Todos os direitos reservados</p>
+            <p class="text-sm">Pagamentos seguros via PIX. Itens virtuais para entretenimento. Chance real de ganhar mais de R$ 1.000,00!</p>
+            <p class="text-xs mt-2 text-purple-300">Idade mínima: 18 anos. Jogue com responsabilidade.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const balanceElement = document.getElementById('balance');
+        const mysteryBox = document.getElementById('mysteryBox');
+        const openingAnimation = document.getElementById('openingAnimation');
+        const revealedItem = document.getElementById('revealedItem');
+        const buyBoxBtn = document.getElementById('buyBoxBtn');
+        const rechargeBtn = document.getElementById('rechargeBtn');
+        const withdrawBtn = document.getElementById('withdrawBtn');
+        const historyBtn = document.getElementById('historyBtn');
+        const rechargeModal = document.getElementById('rechargeModal');
+        const closeRechargeBtn = document.getElementById('closeRechargeBtn');
+        const confirmRechargeBtn = document.getElementById('confirmRechargeBtn');
+        const rechargeOptions = document.querySelectorAll('.recharge-option');
+        const jackpotMessage = document.getElementById('jackpotMessage');
+        const itemIconContainer = document.getElementById('itemIconContainer');
+        
+        // Itens possíveis (agora com chance de prêmios maiores)
+        const possibleItems = [
+            { name: "Gema Azul Comum", description: "Uma bela gema azul", value: 30, icon: "gem", color: "from-blue-400 to-purple-600" },
+            { name: "Gema Azul Rara", description: "Uma gema azul de valor incalculável", value: 100, icon: "gem", color: "from-blue-500 to-purple-700" },
+            { name: "Coroa de Prata", description: "Coroa de prata elegante", value: 150, icon: "crown", color: "from-gray-400 to-gray-600" },
+            { name: "Coroa Dourada", description: "Coroa dourada de um antigo rei", value: 500, icon: "crown", color: "from-yellow-400 to-orange-600" },
+            { name: "Anel de Prata", description: "Anel com detalhes em prata", value: 80, icon: "ring", color: "from-gray-300 to-gray-500" },
+            { name: "Anel de Rubi", description: "Anel com um enorme rubi vermelho", value: 300, icon: "ring", color: "from-red-400 to-pink-600" },
+            { name: "Moedas Antigas", description: "Coleção de moedas raras do século XVIII", value: 200, icon: "coins", color: "from-green-400 to-teal-600" },
+            { name: "Estatueta de Jade", description: "Estatueta de jade esculpida à mão", value: 250, icon: "gem", color: "from-green-300 to-green-600" },
+            { name: "Pergaminho Místico", description: "Pergaminho com feitiços antigos", value: 50, icon: "scroll", color: "from-yellow-300 to-amber-700" },
+            { name: "Chave Dourada", description: "Chave que abre portas misteriosas", value: 180, icon: "key", color: "from-yellow-300 to-yellow-600" },
+            { name: "Cristal Arco-Íris", description: "Cristal que reflete todas as cores", value: 400, icon: "gem", color: "from-purple-400 to-pink-600" },
+            { name: "Prêmio em Dinheiro", description: "Prêmio em dinheiro direto na conta", value: 1000, icon: "money-bill", color: "from-green-500 to-green-700", isJackpot: true },
+            { name: "Grande Prêmio", description: "GRANDE PRÊMIO ESPECIAL", value: 1500, icon: "trophy", color: "from-yellow-500 to-red-500", isJackpot: true }
+        ];
+        
+        // Estado da aplicação
+        let balance = 150.00;
+        let selectedRechargeValue = 0;
+        let boxesOpened = 0;
+        
+        // Atualizar saldo na interface
+        function updateBalance() {
+            balanceElement.textContent = balance.toFixed(2).replace('.', ',');
+        }
+        
+        // Criar efeito de confete
+        function createConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            const confettiContainer = document.createElement('div');
+            confettiContainer.className = 'fixed inset-0 pointer-events-none z-40';
+            document.body.appendChild(confettiContainer);
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.opacity = '0';
+                confettiContainer.appendChild(confetti);
+                
+                // Animar confete
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remover confete após animação
+                animation.onfinish = () => {
+                    confetti.remove();
+                    if (confettiContainer.children.length === 0) {
+                        confettiContainer.remove();
+                    }
+                };
+            }
+        }
+        
+        // Comprar uma caixa misteriosa
+        function buyMysteryBox() {
+            // Verificar se já está em processo de abertura
+            if (mysteryBox.classList.contains('box-opening') || 
+                openingAnimation.classList.contains('hidden') === false ||
+                revealedItem.classList.contains('hidden') === false) {
+                return; // Não permitir múltiplos cliques durante a animação
+            }
+            
+            if (balance < 20) {
+                alert("Saldo insuficiente! Recarregue seu saldo para comprar mais caixas.");
+                return;
+            }
+            
+            // Desabilitar botão durante a animação
+            buyBoxBtn.disabled = true;
+            buyBoxBtn.classList.remove('pulse');
+            buyBoxBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-3"></i> ABRINDO...';
+            
+            // Deduzir o valor da compra
+            balance -= 20;
+            updateBalance();
+            boxesOpened++;
+            
+            // Animação da caixa se mexendo
+            mysteryBox.classList.add('box-opening');
+            
+            // Após a animação da caixa, mostrar a animação de abertura
+            setTimeout(() => {
+                mysteryBox.classList.add('hidden');
+                mysteryBox.classList.remove('box-opening');
+                openingAnimation.classList.remove('hidden');
+                
+                // Após a animação de abertura, mostrar o item
+                setTimeout(() => {
+                    openingAnimation.classList.add('hidden');
+                    
+                    // Selecionar um item aleatório com ponderação
+                    let randomItem;
+                    const randomValue = Math.random();
+                    
+                    // Aumentar chances de prêmios maiores conforme mais caixas são abertas
+                    let jackpotChance = 0.05 + (boxesOpened * 0.002); // Chance base + aumento por caixa
+                    if (jackpotChance > 0.15) jackpotChance = 0.15; // Limite máximo de 15%
+                    
+                    if (randomValue < jackpotChance) {
+                        // Item especial (jackpot)
+                        const jackpotItems = possibleItems.filter(item => item.isJackpot);
+                        randomItem = jackpotItems[Math.floor(Math.random() * jackpotItems.length)];
+                    } else if (randomValue < 0.3) {
+                        // Item de valor médio
+                        const mediumItems = possibleItems.filter(item => item.value >= 100 && item.value < 300 && !item.isJackpot);
+                        randomItem = mediumItems[Math.floor(Math.random() * mediumItems.length)];
+                    } else {
+                        // Item comum
+                        const commonItems = possibleItems.filter(item => item.value < 100 && !item.isJackpot);
+                        randomItem = commonItems[Math.floor(Math.random() * commonItems.length)];
+                    }
+                    
+                    // Atualizar informações do item revelado
+                    document.getElementById('itemName').textContent = randomItem.name;
+                    document.getElementById('itemDescription').textContent = randomItem.description;
+                    
+                    // Animar o valor contando para cima
+                    const itemValueElement = document.getElementById('itemValue');
+                    itemValueElement.textContent = 'R$ 0,00';
+                    
+                    // Atualizar o ícone do item
+                    const itemIcon = itemIconContainer.querySelector('.fas');
+                    itemIcon.className = `fas fa-${randomItem.icon} text-4xl text-white`;
+                    
+                    // Atualizar o gradiente de cor
+                    itemIconContainer.className = `w-24 h-24 bg-gradient-to-br ${randomItem.color} rounded-2xl flex items-center justify-center`;
+                    itemIconContainer.classList.add('reveal-item');
+                    
+                    // Mostrar ou ocultar mensagem de jackpot
+                    if (randomItem.isJackpot || randomItem.value >= 500) {
+                        jackpotMessage.classList.remove('hidden');
+                        createConfetti();
+                    } else {
+                        jackpotMessage.classList.add('hidden');
+                    }
+                    
+                    // Mostrar o item revelado
+                    revealedItem.classList.remove('hidden');
+                    
+                    // Animar a contagem do valor
+                    let currentValue = 0;
+                    const increment = randomItem.value / 50;
+                    const countInterval = setInterval(() => {
+                        currentValue += increment;
+                        if (currentValue >= randomItem.value) {
+                            currentValue = randomItem.value;
+                            clearInterval(countInterval);
+                            
+                            // Adicionar o valor do item ao saldo após a animação
+                            balance += randomItem.value;
+                            updateBalance();
+                            
+                            // Reativar o botão após a animação completa
+                            setTimeout(() => {
+                                buyBoxBtn.disabled = false;
+                                buyBoxBtn.classList.add('pulse');
+                                buyBoxBtn.innerHTML = '<i class="fas fa-shopping-cart mr-3"></i> COMPRAR CAIXA';
+                            }, 1000);
+                        }
+                        itemValueElement.textContent = `R$ ${currentValue.toFixed(2).replace('.', ',')}`;
+                        itemValueElement.classList.add('count-up');
+                    }, 40);
+                    
+                }, 2500); // Tempo da animação de abertura
+                
+            }, 2500); // Tempo da animação da caixa
+        }
+        
+        // Mostrar modal de recarga
+        function showRechargeModal() {
+            rechargeModal.classList.remove('hidden');
+            selectedRechargeValue = 0;
+            
+            // Remover seleção anterior
+            rechargeOptions.forEach(option => {
+                option.classList.remove('bg-purple-900', 'neon-border');
+                option.classList.add('bg-gray-800');
+            });
+        }
+        
+        // Fechar modal de recarga
+        function closeRechargeModal() {
+            rechargeModal.classList.add('hidden');
+        }
+        
+        // Recarregar saldo
+        function rechargeBalance() {
+            if (selectedRechargeValue === 0) {
+                alert("Selecione um valor para recarregar!");
+                return;
+            }
+            
+            // Simular processamento PIX
+            alert(`QR Code PIX de R$ ${selectedRechargeValue.toFixed(2).replace('.', ',')} gerado!\n\nSimulação: Pagamento aprovado instantaneamente.`);
+            
+            // Adicionar bônus para recargas maiores
+            let bonus = 0;
+            if (selectedRechargeValue >= 100) bonus = selectedRechargeValue * 0.1; // 10% de bônus
+            if (selectedRechargeValue >= 200) bonus = selectedRechargeValue * 0.2; // 20% de bônus
+            
+            const totalToAdd = selectedRechargeValue + bonus;
+            balance += totalToAdd;
+            updateBalance();
+            
+            // Mostrar mensagem de sucesso
+            if (bonus > 0) {
+                alert(`Recarga de R$ ${selectedRechargeValue.toFixed(2).replace('.', ',')} realizada com sucesso!\nBônus de R$ ${bonus.toFixed(2).replace('.', ',')} adicionado!\nTotal creditado: R$ ${totalToAdd.toFixed(2).replace('.', ',')}`);
+            } else {
+                alert(`Recarga de R$ ${selectedRechargeValue.toFixed(2).replace('.', ',')} realizada com sucesso!`);
+            }
+            
+            closeRechargeModal();
+        }
+        
+        // Sacar dinheiro
+        function withdrawMoney() {
+            if (balance < 20) {
+                alert("Saldo mínimo para saque é de R$ 20,00");
+                return;
+            }
+            
+            const withdrawValue = parseFloat(prompt("Digite o valor que deseja sacar (mínimo R$ 20,00):"));
+            
+            if (isNaN(withdrawValue) || withdrawValue < 20) {
+                alert("Valor inválido! Mínimo R$ 20,00");
+                return;
+            }
+            
+            if (withdrawValue > balance) {
+                alert("Saldo insuficiente para saque!");
+                return;
+            }
+            
+            if (confirm(`Confirmar saque de R$ ${withdrawValue.toFixed(2).replace('.', ',')} via PIX?`)) {
+                balance -= withdrawValue;
+                updateBalance();
+                alert(`Saque de R$ ${withdrawValue.toFixed(2).replace('.', ',')} solicitado com sucesso! O valor será transferido via PIX em até 5 minutos.`);
+            }
+        }
+        
+        // Mostrar histórico
+        function showHistory() {
+            const historyItems = [
+                `Hoje - Compra de caixa misteriosa: R$ 20,00`,
+                `Hoje - Item obtido: ${possibleItems[Math.floor(Math.random() * possibleItems.length)].name}: R$ ${(Math.random() * 500 + 50).toFixed(2).replace('.', ',')}`,
+                `Ontem - Recarga via PIX: R$ 100,00`,
+                `Ontem - Saque via PIX: R$ 50,00`,
+                `Semana passada - Compra de 3 caixas: R$ 60,00`,
+                `Semana passada - Grande prêmio: R$ 1.000,00`
+            ];
+            
+            alert("Histórico de transações:\n\n" + historyItems.join("\n"));
+        }
+        
+        // Event Listeners
+        buyBoxBtn.addEventListener('click', buyMysteryBox);
+        
+        rechargeBtn.addEventListener('click', showRechargeModal);
+        closeRechargeBtn.addEventListener('click', closeRechargeModal);
+        confirmRechargeBtn.addEventListener('click', rechargeBalance);
+        
+        withdrawBtn.addEventListener('click', withdrawMoney);
+        historyBtn.addEventListener('click', showHistory);
+        
+        // Selecionar valor de recarga
+        rechargeOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remover seleção anterior
+                rechargeOptions.forEach(opt => {
+                    opt.classList.remove('bg-purple-900', 'neon-border');
+                    opt.classList.add('bg-gray-800');
+                });
+                
+                // Adicionar seleção atual
+                this.classList.remove('bg-gray-800');
+                this.classList.add('bg-purple-900', 'neon-border');
+                
+                // Atualizar valor selecionado
+                selectedRechargeValue = parseInt(this.getAttribute('data-value'));
+            });
+        });
+        
+        // Fechar modal ao clicar fora
+        rechargeModal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeRechargeModal();
+            }
+        });
+        
+        // Permitir fechar o item revelado clicando nele
+        revealedItem.addEventListener('click', function() {
+            this.classList.add('hidden');
+            mysteryBox.classList.remove('hidden');
+        });
+        
+        // Inicializar
+        updateBalance();
+        
+        // Adicionar efeito de digitação no título
+        document.addEventListener('DOMContentLoaded', function() {
+            const title = document.querySelector('.neon-text');
+            const originalText = title.textContent;
+            title.textContent = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < originalText.length) {
+                    title.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            };
+            
+            // Iniciar efeito após um breve delay
+            setTimeout(typeWriter, 500);
+        });
+    </script>
+</body>
+</html>
